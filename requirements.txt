@@ -1,0 +1,6 @@
+numpy>=1.26,<2
+Pillow>=10,<12
+torch==2.2.2
+diffusers==0.30.3
+huggingface-hub<1
+safetensors>=0.4
