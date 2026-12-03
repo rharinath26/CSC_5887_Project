@@ -84,3 +84,7 @@ HF_HOME=data/huggingface .venv/bin/python scripts/strong_baseline.py --condition
 ```
 
 The dropout manifest contains the same 1,000 images in the same order as the clean manifest. It marks 10% of them for dropout; for each training use of a marked image, 10% of pixels are blanked on average across all color channels. A separate random generator for the masks keeps the training noise sequence aligned with the clean condition. The sampling seed is reset before generating images. Evaluate more samples and seeds before drawing conclusions.
+
+## Saved pilot results
+
+See [results/README.md](results/README.md) for the pretrained reference, clean fine-tuning and pixel-dropout pilot samples, settings, training losses and interpretation. Large checkpoints and the dataset remain local and are not included.

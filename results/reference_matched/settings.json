@@ -1,0 +1,14 @@
+{
+  "manifest": "data/cifar10_pilot/clean.csv",
+  "output": "runs/reference_matched",
+  "device": "auto",
+  "steps": 0,
+  "batch_size": 4,
+  "samples": 4,
+  "sampling_steps": 50,
+  "seed": 42,
+  "learning_rate": 1e-05,
+  "model": "google/ddpm-cifar10-32",
+  "revision": "267b167dc01f0e4e61923ea244e8b988f84deb80",
+  "actual_device": "mps"
+}
