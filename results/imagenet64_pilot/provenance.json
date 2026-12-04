@@ -1,0 +1,6 @@
+{
+  "upstream_revision": "1bc7bbbdc414d83d4abf2ad8cc1446dc36c4e4d5",
+  "checkpoint_sha256": "338bd7ac4a51f9a487e6b3968d4f95dfffeee7e48a2f0da83213b05d8c63110a",
+  "experiment_sha256": "5f4b42277ec4bc648a82a737e45a17506342396a645e42dd84c155e7e27cab10",
+  "torch": "2.14.1+cu130"
+}

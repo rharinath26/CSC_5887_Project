@@ -1,0 +1,12 @@
+{
+  "fid": 328.6691786437671,
+  "ssim": 0.7159126341342926,
+  "lpips": 0.16725022569298745,
+  "clip_image_cosine": 0.8603263795375824,
+  "fid_samples_per_set": 20,
+  "reconstruction_samples": 10,
+  "noise_fraction_of_respaced_schedule": 0.5,
+  "reconstruction_timestep_index": 24,
+  "original_diffusion_timestep": 1920,
+  "sampling_steps": 50
+}

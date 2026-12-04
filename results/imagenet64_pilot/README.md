@@ -1,0 +1,9 @@
+# ImageNet-64 / CIFAR-10 Colab pilot
+
+These files were downloaded from the completed Colab pilot. The experiment used the ImageNet-pretrained OpenAI DDPM, 100 CIFAR-10 training images, 25 training steps, one seed, 20 generated and 20 real images for FID, and 10 images for reconstruction metrics. See `config.json` and `provenance.json` for settings and model information. The FID estimate is extremely unreliable at this sample size. The runs are feasibility checks, not evidence of model collapse or a reliable threshold.
+
+`summary_reconstructed.csv` collects the metric records printed in the completed notebook plus the separately downloaded pretrained-reference JSON. Two metric JSON files, for `synthetic_010` and `dropout_050`, were not downloaded separately; their values were recovered from the notebook's saved output and are labeled accordingly. Their loss logs and completion metadata were also not among the downloaded files. Other downloaded loss logs and completion metadata are organized under `runs/`. Generated images and model checkpoints were not included in the downloads.
+
+The sweep's synthetic images came from the original ImageNet-pretrained model; in the recursive experiment, generation-1 synthetic images came from the clean CIFAR-10-fine-tuned model. Only one recursive generation was run, so the data cannot show changes over multiple generations. The ImageNet pretraining data may overlap the CIFAR-10 evaluation set; that has not been established.
+
+Clean / dropout 10%, 50%, and 100% respectively: FID 325.34, 319.87, 335.47, 366.00; SSIM 0.754, 0.758, 0.718, 0.688; LPIPS 0.115, 0.111, 0.178, 0.227; CLIP image cosine 0.879, 0.890, 0.854, 0.845. Greater pixel-dropout prevalence corresponds to worse reconstruction scores in this pilot, but the tiny sample and single seed prevent reliable conclusions.

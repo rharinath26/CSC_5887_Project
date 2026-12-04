@@ -1,0 +1,5 @@
+{
+  "steps": 25,
+  "examples": 100,
+  "corrupted_fraction": 0.1
+}
