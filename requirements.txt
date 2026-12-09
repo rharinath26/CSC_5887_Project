@@ -1,0 +1,11 @@
+torch==2.4.1
+torchvision==0.19.1
+numpy<2
+clean-fid==0.1.35
+lpips==0.1.4
+open_clip_torch==2.26.1
+torchmetrics==1.4.3
+pillow
+pandas
+tqdm
+scipy<1.14
