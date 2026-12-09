@@ -5,3 +5,6 @@ __pycache__/
 /runs/
 .DS_Store
 /README.local.md
+*.pt
+results/pet64_main/runs/*/generated/
+results/pet64_main/runs/*/reconstructed/
