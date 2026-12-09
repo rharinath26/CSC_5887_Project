@@ -8,4 +8,3 @@ __pycache__/
 *.pt
 results/pet64_main/runs/*/generated/
 results/pet64_main/runs/*/reconstructed/
-.pytest_cache/

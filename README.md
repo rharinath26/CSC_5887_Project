@@ -31,9 +31,9 @@ Pilot files: `results/imagenet64_pilot/README.md` explains which values were rec
 Code is in `src/corruption_study/`; the Colab driver is `notebooks/pet64_main.ipynb`.
 
 - **Data:** Oxford-IIIT Pet (37 cat and dog breeds). `trainval` (3,680 images) is the training set and `test` (3,669 images) is the evaluation set. Photos are center-cropped to the short side, then resized to 64x64 (the pilot's plain resize squashed the aspect ratio).
-- **Model:** OpenAI `improved-diffusion` ImageNet-64 unconditional model (`imagenet64_uncond_100M_1500K`), pinned to upstream revision `1bc7bbbd`, checkpoint sha256-verified. Fine-tuned for 4,000 steps at batch size 64 (AdamW, learning rate 1e-5 with warmup and cosine decay, EMA weights, fp16). Images are sampled with 50-step DDIM.
+- **Model:** OpenAI `improved-diffusion` ImageNet-64 unconditional model (`imagenet64_uncond_100M_1500K`), pinned to upstream revision `1bc7bbbd`, checkpoint sha256-verified. Fine-tuned for 8,000 steps at batch size 32 (AdamW, learning rate 1e-5 with warmup and cosine decay, EMA weights, fp16). Images are sampled with 50-step DDIM.
 - **Sweep:** two corruption types, **pixel dropout** (10% of pixels blanked, redrawn every step, in the marked images) and **synthetic replacement** (real images swapped for samples from the pretrained model), each at 0, 10, ..., 100% contamination. Marked and replaced sets are nested across levels so only the dose changes, not which images were chosen.
-- **Metrics:** **FID and KID** on all 3,669 test images are the headline (clean-fid, `mode='clean'`), reported against a noise floor (FID between two halves of the real test set) and the un-fine-tuned model. Precision/recall (CLIP features) show whether degradation is loss of fidelity or of diversity. SSIM, LPIPS and CLIP cosine on noised-then-denoised test images are a reconstruction-fidelity probe, not a measure of generation quality.
+- **Metrics:** **FID and KID** on all 3,669 test images are the headline (clean-fid, `mode='clean'`), reported against a noise floor (FID between two halves of the real test set) and the un-fine-tuned model. SSIM, LPIPS and CLIP cosine on noised-then-denoised test images are a reconstruction-fidelity probe, not a measure of generation quality.
 - **Gate:** before the sweep, the fine-tuned `clean` model must beat the pretrained model by more than 3x the noise floor, the check the pilot failed.
 
 | Phase | Runs | What | Rough A100 time |
@@ -49,13 +49,6 @@ Every stage caches its output beside a hash of the config that produced it, so a
 Pet removes CIFAR-10's duplicate-image overlap with ImageNet but **not category overlap**: ImageNet contains about 120 dog breeds, so the pretrained model has seen many of the classes it is fine-tuned on. This is **not an out-of-distribution test**.
 
 ## How to run
-
-Local tests (CPU, no GPU or network; the torch-dependent pixel-dropout tests skip if torch is absent):
-
-```bash
-pip install pytest numpy
-python -m pytest tests/ -q
-```
 
 Colab: upload or open `notebooks/pet64_main.ipynb` on an A100 runtime and run the cells in order. It installs the pinned dependencies, mounts Drive (outputs go to `MyDrive/corruption_study/pet64_main`), clones this repo and the pinned upstream code, then runs a smoke test and the gate before the three phases. Run each phase in its own session; rerunning after a disconnect skips finished runs. Unzip the exported results into `results/` and run `notebooks/figures.ipynb` for the charts.
 
